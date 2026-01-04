@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Dark Theme (Default) */
+  :root[data-theme="dark"] {
+    --color-background: 10 10 12;
+    --color-surface: 18 20 28;
+    --color-primary: 0 255 178;
+    --color-secondary: 99 102 241;
+    --color-text: 209 213 219;
+    --color-text-muted: 156 163 175;
+    --color-border: 55 65 81;
+  }
+
+  /* Light Theme */
+  :root[data-theme="light"] {
+    --color-background: 249 250 251;
+    --color-surface: 255 255 255;
+    --color-primary: 16 185 129;
+    --color-secondary: 99 102 241;
+    --color-text: 17 24 39;
+    --color-text-muted: 107 114 128;
+    --color-border: 229 231 235;
+  }
+
+  body {
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-text));
+    @apply antialiased font-mono;
+  }
+
+  [data-theme="dark"] body {
+    background-image: radial-gradient(circle at 50% 50%, rgba(20, 20, 30, 0.5) 0%, rgba(10, 10, 12, 1) 100%);
+  }
+
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: rgb(var(--color-background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-border));
+    @apply rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--color-primary));
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[#12141c]/80 backdrop-blur-md border border-gray-800 shadow-xl;
+  }
+
+  .neon-text {
+    text-shadow: 0 0 5px rgba(0, 255, 178, 0.5);
+  }
+
+  .cyber-border {
+    @apply border border-gray-800 relative;
+  }
+
+  .cyber-border::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid theme('colors.primary');
+    border-left: 2px solid theme('colors.primary');
+  }
+
+  .cyber-border::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    border-bottom: 2px solid theme('colors.primary');
+    border-right: 2px solid theme('colors.primary');
+  }
+}
